@@ -42,7 +42,8 @@
                     </a>
                 </li>
                 <li class="nav-item {{ request()->routeIs('periode.*', 'prodi.*', 'praktikum.*') ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ request()->routeIs('periode.*', 'prodi.*', 'praktikum.*') ? 'active' : '' }}">
+                    <a href="#"
+                        class="nav-link {{ request()->routeIs('periode.*', 'prodi.*', 'praktikum.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-box-seam-fill"></i>
                         <p>
                             Data Master
@@ -86,6 +87,17 @@
                         <p>Laporan Prodi</p>
                     </a>
                 </li>
+
+                @if (auth()->user()->isAdmin())
+                    <li class="nav-header">PENGATURAN</li>
+                    <li class="nav-item">
+                        <a href="{{ route('user.index') }}"
+                            class="nav-link {{ request()->routeIs('user.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-people-fill"></i>
+                            <p>Pengguna</p>
+                        </a>
+                    </li>
+                @endif
             </ul>
             <!--end::Sidebar Menu-->
 
